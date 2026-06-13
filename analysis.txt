@@ -1,0 +1,30 @@
+1. Dataset Description. What data did you collect? From where? How many records? What are the columns/fields?
+I used the online bookstore or the books to scrape page. It was on the assignments example. 
+There were about 1,000 records/books to search from. 
+Some of the major fields were book title, price and rating. 
+
+2. Pipeline Description. Walk through each step of your pipeline: what does each function do? How do the pieces connect?
+My pipeline follows the example from the assignment page. In the beginning of the program,
+I created a file called books.db which included title, price and rating. 
+The first function I wrote was “fetch_page” which fetched a URL and returned BeautifulSoup.
+Then the enxt step was to scrap the data from the book with function called “scrape_books”. 
+For that I created a list of dictionaries called “books” and “books_description”. 
+Next, the “store_books” which oversees saving the book data in SQLite database with a “for” 
+loop in the books from the scraped page. 
+Then the function “analyze_books”, it first queries the database then loads into dataframe and then 
+I was able to group by. It also cleans price by stripping the euro sign and then used the group by to get 
+average price by rating. To find the most expensive and least expensive I used the “.idxmax and idxmin”. 
+Then for the chart/graph, I used the function “visualize_books” create the graph. Lastly the main() put it altogether
+
+3. Findings. What did your analysis reveal? Reference your groupby results and chart. What was surprising or interesting?
+For the findings I was expecting the highest prices had to do with ratings, however they were all similar in prices. 
+The most expensive book was $59.99 and the least expensive was $10. 
+
+4. Ethical Considerations. How did you ensure your data collection was ethical? Did you check robots.txt? 
+Did you use rate limiting? Are there any concerns about the data you collected?
+Book.tocrape.com is a website built specifically for scraping practice so there weren’t any concerns about scraping.
+ However, I still added time.sleep(1) between pages for the request not to crash the website. 
+
+5. Limitations. What are the limits of your analysis? What would you do differently with more time?
+The biggest limitation is that books to scrape uses fake randomly assigned data, so the finding don’t reflect 
+the real book market. With more time I would scrape a real source and look if the finding varies more meaningfully. 
